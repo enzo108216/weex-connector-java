@@ -26,7 +26,7 @@ public final class ContractWebsocketApi {
             headers.put("ACCESS-KEY", signatureConfiguration.getApiKey());
             headers.put("ACCESS-TIMESTAMP", timestamp);
             headers.put("ACCESS-PASSPHRASE", signatureConfiguration.getPassphrase());
-            headers.put("ACCESS-SIGN", SignatureUtils.signWebSocketPrivate(signatureConfiguration.getSecretKey(), timestamp, "/v2/ws/private"));
+            headers.put("ACCESS-SIGN", SignatureUtils.signWebSocketPrivate(signatureConfiguration.getSecretKey(), timestamp, "/v3/ws/private"));
         }
         return headers;
     }

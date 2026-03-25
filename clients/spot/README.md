@@ -222,7 +222,7 @@ export WEEX_WS_PRIVATE_URL=wss://<spot-staging-private-websocket-endpoint>
 
 ### Websocket Streams
 
-The Websocket Streams module provides public market data subscriptions for ticker, depth, trade, and kline-style channels. Use [`WeexSpotClient#getWebsocketStreams()`](./src/main/java/com/weex/connector/client/spot/WeexSpotClient.java) to interact with these endpoints.
+The Websocket Streams module provides public market data subscriptions for book ticker, ticker, depth, trade, and kline-style channels. Use [`WeexSpotClient#getWebsocketStreams()`](./src/main/java/com/weex/connector/client/spot/WeexSpotClient.java) to interact with these endpoints.
 
 ```java
 import com.weex.connector.client.spot.WeexSpotClient;
@@ -231,7 +231,7 @@ public class Demo {
     public static void main(String[] args) {
         WeexSpotClient client = WeexSpotClient.fromEnv();
         client.getWebsocketStreams().connect();
-        client.getWebsocketStreams().subscribeTicker("BTCUSDT");
+        client.getWebsocketStreams().subscribeBookTicker("BTCUSDT");
         System.out.println(client.getWebsocketStreams().receive());
         client.getWebsocketStreams().close();
     }

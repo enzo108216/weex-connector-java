@@ -17,8 +17,8 @@ public final class ContractWebsocketStream {
     public Object receive() { return client.receive(); }
     public void close() { client.close(); }
 
-    public void subscribeTicker(String contractId) { subscribe("ticker." + contractId); }
-    public void subscribeTrades(String contractId) { subscribe("trades." + contractId); }
-    public void subscribeDepth(String contractId, int level) { subscribe("depth." + contractId + "." + level); }
-    public void subscribeKline(String contractId, String interval, String priceType) { subscribe("kline." + priceType + "." + contractId + "." + interval); }
+    public void subscribeTicker(String contractId) { subscribe(contractId + "@ticker"); }
+    public void subscribeTrades(String contractId) { subscribe(contractId + "@trade"); }
+    public void subscribeDepth(String contractId, int level) { subscribe(contractId + "@depth" + level); }
+    public void subscribeKline(String contractId, String interval, String priceType) { subscribe(contractId + "@kline_" + interval + "_" + priceType); }
 }

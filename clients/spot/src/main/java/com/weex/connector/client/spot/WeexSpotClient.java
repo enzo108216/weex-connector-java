@@ -9,8 +9,8 @@ import com.weex.connector.client.spot.websocket.stream.SpotWebsocketStream;
 public final class WeexSpotClient {
     public static final String VERSION = "0.1.0-SNAPSHOT";
     public static final String REST_API_PROD_URL = "https://api-spot.weex.com";
-    public static final String WS_API_PROD_URL = "wss://ws-spot.weex.com/v2/ws/private";
-    public static final String WS_STREAMS_PROD_URL = "wss://ws-spot.weex.com/v2/ws/public";
+    public static final String WS_API_PROD_URL = "wss://ws-spot.weex.com/v3/ws/private";
+    public static final String WS_STREAMS_PROD_URL = "wss://ws-spot.weex.com/v3/ws/public";
 
     private final SpotRestApi restApi;
     private final SpotWebsocketApi websocketApi;

@@ -25,7 +25,7 @@ public final class SignatureUtils {
         return signMessage(secret, timestamp + method.toUpperCase() + requestPath + suffix + (bodyText == null ? "" : bodyText));
     }
     public static String signWebSocketPrivate(String secret, String timestamp, String requestPath) {
-        String path = requestPath == null || requestPath.isEmpty() ? "/v2/ws/private" : requestPath;
+        String path = requestPath == null || requestPath.isEmpty() ? "/v3/ws/private" : requestPath;
         return signMessage(secret, timestamp + path);
     }
 }

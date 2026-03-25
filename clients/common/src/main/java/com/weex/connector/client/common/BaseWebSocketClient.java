@@ -12,6 +12,7 @@ import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionStage;
 import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.atomic.AtomicLong;
 
 public final class BaseWebSocketClient {
     private final String streamUrl;
@@ -20,6 +21,7 @@ public final class BaseWebSocketClient {
     private final HttpClient client;
     private final Set<String> subscriptions = new TreeSet<>();
     private final BlockingQueue<Object> messages = new LinkedBlockingQueue<>();
+    private final AtomicLong requestIds = new AtomicLong(0L);
     private volatile WebSocket socket;
 
     public BaseWebSocketClient(String streamUrl, long timeoutMillis, long reconnectDelayMillis, HeadersSupplier headersSupplier) {
@@ -43,7 +45,7 @@ public final class BaseWebSocketClient {
                 String text = data.toString();
                 JsonNode parsed = JsonUtils.parse(text);
                 if (parsed != null && parsed.isObject() && "ping".equals(parsed.path("event").asText()) && parsed.has("time")) {
-                    sendJson(Map.of("event", "pong", "time", JsonUtils.MAPPER.convertValue(parsed.get("time"), Object.class)));
+                    sendJson(Map.of("method", "PONG", "id", 1L));
                 }
                 messages.offer(parsed != null ? parsed : text);
                 webSocket.request(1);
@@ -60,7 +62,7 @@ public final class BaseWebSocketClient {
         close();
         try { Thread.sleep(reconnectDelayMillis); } catch (InterruptedException interruptedException) { Thread.currentThread().interrupt(); }
         connect();
-        subscriptions.forEach(channel -> sendJson(Map.of("event", "subscribe", "channel", channel)));
+        subscriptions.forEach(channel -> sendJson(Map.of("method", "SUBSCRIBE", "params", java.util.List.of(channel), "id", nextRequestId())));
     }
 
     public void sendJson(Map<String, Object> payload) {
@@ -75,7 +77,8 @@ public final class BaseWebSocketClient {
         catch (InterruptedException interruptedException) { Thread.currentThread().interrupt(); throw new ClientException("Interrupted while waiting for websocket message"); }
     }
 
-    public void subscribeChannel(String channel) { sendJson(Map.of("event", "subscribe", "channel", channel)); subscriptions.add(channel); }
-    public void unsubscribeChannel(String channel) { sendJson(Map.of("event", "unsubscribe", "channel", channel)); subscriptions.remove(channel); }
+    private long nextRequestId() { return requestIds.incrementAndGet(); }
+    public void subscribeChannel(String channel) { sendJson(Map.of("method", "SUBSCRIBE", "params", java.util.List.of(channel), "id", nextRequestId())); subscriptions.add(channel); }
+    public void unsubscribeChannel(String channel) { sendJson(Map.of("method", "UNSUBSCRIBE", "params", java.util.List.of(channel), "id", nextRequestId())); subscriptions.remove(channel); }
     public synchronized void close() { if (socket != null) { socket.sendClose(WebSocket.NORMAL_CLOSURE, "bye"); socket = null; } }
 }

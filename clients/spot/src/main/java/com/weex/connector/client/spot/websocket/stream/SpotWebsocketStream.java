@@ -17,8 +17,9 @@ public final class SpotWebsocketStream {
     public Object receive() { return client.receive(); }
     public void close() { client.close(); }
 
-    public void subscribeTicker(String symbol) { subscribe("ticker." + symbol); }
-    public void subscribeTrades(String symbol) { subscribe("trades." + symbol); }
-    public void subscribeDepth(String symbol, int level) { subscribe("depth." + symbol + "." + level); }
-    public void subscribeKline(String symbol, String interval, String priceType) { subscribe("kline." + priceType + "." + symbol + "." + interval); }
+    public void subscribeTicker(String symbol) { subscribe(symbol + "@ticker"); }
+    public void subscribeBookTicker(String symbol) { subscribe(symbol + "@bookTicker"); }
+    public void subscribeTrades(String symbol) { subscribe(symbol + "@trade"); }
+    public void subscribeDepth(String symbol, int level) { subscribe(symbol + "@depth" + level); }
+    public void subscribeKline(String symbol, String interval, String priceType) { subscribe(symbol + "@kline_" + interval + "_" + priceType); }
 }
